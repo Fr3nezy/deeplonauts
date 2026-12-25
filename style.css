@@ -64,6 +64,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .status:not(:empty) { margin-top: 12px; }
 .status[data-state=success], .status[data-state=error] { background: var(--abyss); color: var(--ink); padding: 12px 14px; max-width: none; }
 
+.aquarium > video { aspect-ratio: 4 / 5; object-fit: cover; }
 .helmet > video { aspect-ratio: 4 / 3; object-fit: cover; }
 .duo { display: grid; gap: 20px; padding-block: 28px var(--gap); }
 
@@ -104,6 +105,7 @@ footer nav a { padding: 8px 0; }
   .what { font-size: clamp(56px, 6.2vw, 104px); line-height: .84; }
   .what + .lead { margin-top: 18px; }
   .lead { font-size: 30px; line-height: 1.05; }
+  .aquarium > video { aspect-ratio: 16 / 9; max-height: 100svh; }
   .helmet > video { aspect-ratio: 2 / 1; object-position: 50% 100%; }
   .duo { grid-template-columns: 7fr 5fr; gap: 40px; padding-top: 40px; align-items: end; }
   .duo p, .hide p, .power p, .helm > p { font-size: 21px; }
