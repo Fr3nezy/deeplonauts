@@ -19,103 +19,127 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/Jersey15-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="media/white.jpg" as="image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#signup">Skip to the signup form</a>
 
-<header class="bar wrap">
-  <img src="img/apple-touch-icon.png" alt="" width="44" height="44">
-  <nav aria-label="Social">
-    <a href="https://www.instagram.com/deeplonauts/" rel="noopener">Instagram</a>
-    <a href="https://www.tiktok.com/@deeplonauts" rel="noopener">TikTok</a>
-  </nav>
-</header>
-
 <main>
-  <section class="hero wrap" aria-labelledby="title">
-    <h1 id="title">DEEPLONAUTS</h1>
-    <figure class="visor">
-      <img src="img/hero.jpg" width="1600" height="900" fetchpriority="high"
-           alt="In-game view from inside the diving helmet: a seabed full of sea pens, a depth meter reading 2040 m and a dial gauge">
-    </figure>
+  <section class="hero" data-lamp="white">
+    <h1>Deeplonauts</h1>
+    <div class="scene">
+      <div class="stage">
+        <video class="white" muted loop playsinline autoplay preload="auto" poster="media/white.jpg" width="1080" height="760" aria-label="In-game footage: a viperfish with long glowing fangs swims past giant tube worms in white lamp light"><source src="media/white.mp4" type="video/mp4"></video>
+        <video class="red" muted loop playsinline preload="none" poster="media/red.jpg" width="1080" height="760" aria-label="The same viperfish in red lamp light"><source src="media/red.mp4" type="video/mp4"></video>
+      </div>
+      <div class="lamp">
+        <p id="lamp-text" role="status">White light. It sees you.</p>
+        <button type="button" id="lamp" aria-pressed="false">Go red</button>
+      </div>
+    </div>
     <div class="pitch">
+      <p class="what">Deep-sea survival horror</p>
       <p class="lead">Alone at 2,000&nbsp;m, in a suit that barely holds.</p>
-      <p class="genre">A survival horror on the sea floor, in development.</p>
-
-      <form id="signup" novalidate>
-        <p class="promise">Get one email when the Steam page opens</p>
-        <label for="email">Your email</label>
+      <form class="signup" id="signup" novalidate>
+        <label class="field" for="signup-email">Get one email when it opens on Steam</label>
         <div class="row">
-          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required disabled>
+          <input id="signup-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" maxlength="254" required disabled>
           <button type="submit" disabled>Notify me</button>
         </div>
         <label class="consent">
-          <input id="consent" name="consent" type="checkbox" required disabled>
-          <span>Email me when the Steam page opens. Nothing else.</span>
+          <input name="consent" type="checkbox" required disabled>
+          <span>Yes, email me once when the Steam page opens. <a href="privacy.html">Privacy</a></span>
         </label>
         <div class="trap" aria-hidden="true">
-          <label for="website">Leave this empty</label>
-          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          <label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
         </div>
-        <p id="status" role="status" aria-live="polite" data-state="closed">Signups open soon.</p>
-        <noscript><p class="nojs">The signup form needs JavaScript.</p></noscript>
-        <p class="small">How your email is handled: <a href="privacy.html">privacy notice</a>.</p>
+        <p class="status" role="status" aria-live="polite">Signups open soon.</p>
+        <noscript><p>The signup form needs JavaScript.</p></noscript>
       </form>
     </div>
   </section>
 
-  <section class="mine" aria-labelledby="mine-title">
-    <div class="mine-head">
-      <img src="img/z2-mine.jpg" width="1600" height="900" loading="lazy"
-           alt="Deeplonauts, Zone 2: a glowing green cable leads across the dark sea floor towards the lit wheel of the excavator">
-      <div class="wrap">
-        <h2 id="mine-title">The Mining District</h2>
-        <p>Zone 2. A mine on the sea floor.</p>
+  <section class="helmet">
+    <video  muted loop playsinline preload="none" poster="media/helmet.jpg" width="1280" height="720" aria-label="In-game view from inside the helmet: glowing sea pens on the sea floor, a depth meter reading 2039 m and a dial gauge" data-clip><source src="media/helmet.mp4" type="video/mp4"></video>
+    <div class="wrap duo">
+      <h2>No HUD. Just your helmet.</h2>
+      <p>The depth meter, the lamp and the gauge are instruments in front of your face. Everything else you know is what you can see and hear.</p>
+    </div>
+  </section>
+
+  <section class="hide">
+    <div class="wrap">
+      <div class="tall"><video  muted loop playsinline preload="none" poster="media/worms.jpg" width="720" height="1280" aria-label="Giant white and red tube worms swaying on the sea floor" data-clip><source src="media/worms.mp4" type="video/mp4"></video></div>
+      <div class="text">
+        <h2>Hide in the worms</h2>
+        <p>Giant tube worms block your light. Get inside, hold still, and the viperfish loses you.</p>
+      </div>
+      <div class="pens">
+        <img src="img/sea-pens.jpg" width="1280" height="720" loading="lazy" alt="Sea pens glowing red and white on the sea floor">
+        <h3>The floor gives you away</h3>
+        <p>Sea pens light up where you step. You see your path. So does everything else.</p>
       </div>
     </div>
-
-    <article class="mech mech-red wrap">
-      <img src="img/z2-viperfish.jpg" width="1600" height="900" loading="lazy"
-           alt="A viperfish with long fangs, lit only by the diver's red lamp">
-      <h3>Red light: the viperfish can't see it</h3>
-    </article>
-
-    <article class="mech mech-pens wrap">
-      <img src="img/sea-pens.jpg" width="1280" height="720" loading="lazy"
-           alt="Sea pens glowing on the sea floor">
-      <h3>Sea pens light up where you step and give you away</h3>
-    </article>
-
-    <article class="mech mech-power wrap">
-      <img src="img/z2-excavator.jpg" width="1600" height="900" loading="lazy"
-           alt="Deeplonauts, Zone 2: the excavator's giant wheel, its teeth glowing amber in the dark">
-      <h3>Stop the excavator's wheel, take the nuclear cell, bring power back</h3>
-    </article>
   </section>
 
-  <section class="helm wrap" aria-labelledby="helm-title">
-    <div class="helm-box">
-      <h2 id="helm-title">H.E.L.M.</h2>
-      <blockquote><p>Survival probability: 0.002%. It doubled.</p></blockquote>
+  <section class="power">
+    <div class="cell"><video  muted loop playsinline preload="none" poster="media/cell.jpg" width="720" height="1280" aria-label="A red hatch open on a glowing green nuclear cell" data-clip><source src="media/cell.mp4" type="video/mp4"></video></div>
+    <div class="text">
+      <h2>Wake up a dead mine</h2>
+      <p>The crew was evacuated. The excavator was not. Stop its wheel, take the nuclear cell and carry it back to the power station.</p>
+      <p>The lights come on, one by one. Something else can follow them too.</p>
+      <a class="btn" href="#signup">Notify me on Steam</a>
     </div>
-    <p>Your suit computer. It keeps you informed, not comforted.</p>
   </section>
 
-  <section class="last wrap" aria-labelledby="last-title">
-    <h2 id="last-title">The Steam page isn't open yet</h2>
-    <p>Get one email when the Steam page opens.</p>
-    <a class="btn" href="#signup">Leave your email</a>
-    <p class="follow">Follow the dive on
-      <a href="https://www.instagram.com/deeplonauts/" rel="noopener">Instagram</a> and
-      <a href="https://www.tiktok.com/@deeplonauts" rel="noopener">TikTok</a>.</p>
+  <section class="teaser wrap">
+    <video class="film" controls playsinline preload="none" poster="media/teaser.jpg" width="608" height="1080" aria-label="Deeplonauts teaser, 28 seconds, with sound"><source src="media/teaser.mp4" type="video/mp4"></video>
+    <div class="helm">
+      <h2>Meet H.E.L.M.</h2>
+      <p>Your suit computer. It keeps you informed, not comforted.</p>
+      <blockquote>It lost you. Survival probability has doubled. 0.002%.</blockquote>
+      <button type="button" id="helm">Hear H.E.L.M.</button>
+      <audio id="helm-audio" src="media/helm.mp3" preload="none"></audio>
+    </div>
+  </section>
+
+  <section class="last">
+    <div class="wrap">
+      <h2>Be there when it opens</h2>
+      <div>
+        <p class="lead">The Steam page is on its way. One email the day it opens, then your address is deleted.</p>
+        <form class="signup" id="signup-end" novalidate>
+        <label class="field" for="signup-end-email">Your email</label>
+        <div class="row">
+          <input id="signup-end-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" maxlength="254" required disabled>
+          <button type="submit" disabled>Notify me</button>
+        </div>
+        <label class="consent">
+          <input name="consent" type="checkbox" required disabled>
+          <span>Yes, email me once when the Steam page opens. <a href="privacy.html">Privacy</a></span>
+        </label>
+        <div class="trap" aria-hidden="true">
+          <label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <p class="status" role="status" aria-live="polite">Signups open soon.</p>
+        <noscript><p>The signup form needs JavaScript.</p></noscript>
+      </form>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer class="wrap">
-  <p>Deeplonauts</p>
-  <p><a href="privacy.html">Privacy</a></p>
+  <p>Deeplonauts is made by Manuel Franzè.</p>
+  <nav aria-label="Links">
+    <a href="https://www.instagram.com/deeplonauts/" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@deeplonauts" rel="noopener">TikTok</a>
+    <a href="privacy.html">Privacy</a>
+  </nav>
 </footer>
+
+<a class="sticky" href="#signup" hidden>Notify me on Steam</a>
 
 <script src="config.js"></script>
 <script src="app.js"></script>
