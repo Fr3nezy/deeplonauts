@@ -2,7 +2,8 @@
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (s, root) { return (root || document).querySelector(s); };
   var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  function play(v) { if (!still) { var p = v.play(); if (p) p.catch(function () {}); } }
+  // se il browser blocca l'avvio (es. risparmio energetico su iPhone) restano i comandi per farlo partire
+  function play(v) { var p = v.play(); if (p) p.catch(function (e) { if (e.name === "NotAllowedError") v.controls = true; }); }
 
   /* iscrizione: gli stessi campi in cima e in fondo alla pagina */
   var endpoint = window.SIGNUP_ENDPOINT || "";
@@ -80,7 +81,11 @@
     setLamp(on, on ? "Red light. It can't see you." : "White light. It sees you.");
   });
   addEventListener("load", function () { red.preload = "auto"; });
-  if (still) $(".stage .white").pause();
+  /* animazioni ridotte: le riprese a camera fissa partono comunque, quella in cima insegue il pesce e aspetta il play */
+  if (still) {
+    $(".stage .white").pause();
+    all("[data-clip], .stage .white").forEach(function (v) { v.controls = true; });
+  }
 
   var voice = $("#helm-audio");
   $("#helm").addEventListener("click", function () { voice.currentTime = 0; voice.play(); });
@@ -90,7 +95,7 @@
   var clips = new IntersectionObserver(function (list) {
     list.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); });
   }, { rootMargin: "200px" });
-  all("[data-clip], .stage .white").forEach(function (v) { clips.observe(v); });
+  all(still ? "[data-clip]" : "[data-clip], .stage .white").forEach(function (v) { clips.observe(v); });
 
   /* il bottone fisso compare solo quando nessun form è a schermo */
   var sticky = $(".sticky"), seen = new Set();
