@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deeplonauts | Deep-sea survival horror</title>
+<meta name="description" content="Alone at 2,000 m, in a suit that barely holds. Get one email when the Deeplonauts Steam page opens.">
+<meta name="theme-color" content="#02070a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deeplonauts | Deep-sea survival horror">
+<meta property="og:description" content="Alone at 2,000 m, in a suit that barely holds.">
+<meta property="og:url" content="https://fr3nezy.github.io/deeplonauts/">
+<meta property="og:image" content="https://fr3nezy.github.io/deeplonauts/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deeplonauts title over a seabed of glowing sea pens seen from a diving helmet">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fr3nezy.github.io/deeplonauts/img/og.jpg">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/Jersey15-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#signup">Skip to the signup form</a>
+
+<header class="bar wrap">
+  <img src="img/apple-touch-icon.png" alt="" width="44" height="44">
+  <nav aria-label="Social">
+    <a href="https://www.instagram.com/deeplonauts/" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@deeplonauts" rel="noopener">TikTok</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap" aria-labelledby="title">
+    <h1 id="title">DEEPLONAUTS</h1>
+    <figure class="visor">
+      <img src="img/hero.jpg" width="1600" height="900" fetchpriority="high"
+           alt="In-game view from inside the diving helmet: a seabed full of sea pens, a depth meter reading 2040 m and a dial gauge">
+    </figure>
+    <div class="pitch">
+      <p class="lead">Alone at 2,000&nbsp;m, in a suit that barely holds.</p>
+      <p class="genre">A survival horror on the sea floor, in development.</p>
+
+      <form id="signup" novalidate>
+        <p class="promise">Get one email when the Steam page opens</p>
+        <label for="email">Your email</label>
+        <div class="row">
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required disabled>
+          <button type="submit" disabled>Notify me</button>
+        </div>
+        <label class="consent">
+          <input id="consent" name="consent" type="checkbox" required disabled>
+          <span>Email me when the Steam page opens. Nothing else.</span>
+        </label>
+        <div class="trap" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <p id="status" role="status" aria-live="polite" data-state="closed">Signups open soon.</p>
+        <noscript><p class="nojs">The signup form needs JavaScript.</p></noscript>
+        <p class="small">How your email is handled: <a href="privacy.html">privacy notice</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="mine" aria-labelledby="mine-title">
+    <div class="mine-head">
+      <img src="img/z2-mine.jpg" width="1600" height="900" loading="lazy"
+           alt="Deeplonauts, Zone 2: a glowing green cable leads across the dark sea floor towards the lit wheel of the excavator">
+      <div class="wrap">
+        <h2 id="mine-title">The Mining District</h2>
+        <p>Zone 2. A mine on the sea floor.</p>
+      </div>
+    </div>
+
+    <article class="mech mech-red wrap">
+      <img src="img/z2-viperfish.jpg" width="1600" height="900" loading="lazy"
+           alt="A viperfish with long fangs, lit only by the diver's red lamp">
+      <h3>Red light: the viperfish can't see it</h3>
+    </article>
+
+    <article class="mech mech-pens wrap">
+      <img src="img/sea-pens.jpg" width="1280" height="720" loading="lazy"
+           alt="Sea pens glowing on the sea floor">
+      <h3>Sea pens light up where you step and give you away</h3>
+    </article>
+
+    <article class="mech mech-power wrap">
+      <img src="img/z2-excavator.jpg" width="1600" height="900" loading="lazy"
+           alt="Deeplonauts, Zone 2: the excavator's giant wheel, its teeth glowing amber in the dark">
+      <h3>Stop the excavator's wheel, take the nuclear cell, bring power back</h3>
+    </article>
+  </section>
+
+  <section class="helm wrap" aria-labelledby="helm-title">
+    <div class="helm-box">
+      <h2 id="helm-title">H.E.L.M.</h2>
+      <blockquote><p>Survival probability: 0.002%. It doubled.</p></blockquote>
+    </div>
+    <p>Your suit computer. It keeps you informed, not comforted.</p>
+  </section>
+
+  <section class="last wrap" aria-labelledby="last-title">
+    <h2 id="last-title">The Steam page isn't open yet</h2>
+    <p>Get one email when the Steam page opens.</p>
+    <a class="btn" href="#signup">Leave your email</a>
+    <p class="follow">Follow the dive on
+      <a href="https://www.instagram.com/deeplonauts/" rel="noopener">Instagram</a> and
+      <a href="https://www.tiktok.com/@deeplonauts" rel="noopener">TikTok</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Deeplonauts</p>
+  <p><a href="privacy.html">Privacy</a></p>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
